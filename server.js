@@ -10,7 +10,11 @@ const employeeRoutes = require("./routes/employeeRoutes");
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+    origin: "https://employee-system-fawn.vercel.app",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true
+}));
 app.use(express.json());
 
 // Routes
@@ -19,8 +23,11 @@ app.use("/api/employee", employeeRoutes);
 
 // Database connect (Atlas / Cloud)
 mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log("MongoDB connected successfully"))
-    .catch(err => console.log("DB connection error:", err));
+.then(() => console.log("MongoDB connected successfully"))
+.catch(err => {
+    console.log("DB connection error:", err);
+    process.exit(1);
+});
 
     app.get("/", (req, res) => {
     res.send("Server is running 🚀");
